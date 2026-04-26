@@ -1,0 +1,36 @@
+model Mark {
+  id            String    @id @default(cuid())
+  semesterTitle String
+  totalCredit   Float
+  totalPoints   Float
+  cgpa          Float
+  grade         String
+  status        String
+  studentId     String
+  student       Student   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  subjects      Subject[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@map("marks")
+}
+
+model Subject {
+  id           String   @id @default(cuid())
+  subjectCode  String
+  subjectName  String
+  credit       Float
+  written      Float    @default(0)
+  practical    Float    @default(0)
+  viva         Float    @default(0)
+  totalMarks   Float
+  gradePoint   Float
+  grade        String
+  markId       String
+  mark         Mark     @relation(fields: [markId], references: [id], onDelete: Cascade)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([subjectCode, markId])
+  @@map("subjects")
+}

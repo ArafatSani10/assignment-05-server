@@ -1,0 +1,31 @@
+model Card {
+  id        String   @id @default(cuid())
+  title     String
+  desc      String?
+  image     String?
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("cards")
+}
+
+model HomeSlider {
+  id        String   @id @default(cuid())
+  image     String
+  caption   String?
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@map("home_slider")
+}
+
+model Footer {
+  id          String   @id @default(cuid())
+  footerImage String
+  content     Json
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("footer")
+}
